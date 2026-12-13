@@ -28,7 +28,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="min-h-full flex flex-col">
         <AuthProvider>
           <WelcomeCelebration />
-          {children}
+          <div className="flex-1">{children}</div>
+          <footer className="border-t border-slate-200 bg-white py-4 text-center text-xs font-medium text-slate-500 transition-colors dark:border-[#003b75] dark:bg-[#001a35] dark:text-slate-400">
+            made by Jung Sung Yoon
+          </footer>
         </AuthProvider>
       </body>
     </html>
