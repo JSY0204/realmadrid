@@ -2,19 +2,19 @@
 
 import confetti from "canvas-confetti";
 import Image from "next/image";
-import { useRouter, useSearchParams } from "next/navigation";
-import { Suspense, useEffect, useState } from "react";
+import { useSearchParams } from "next/navigation";
+import { Suspense, useEffect, useRef, useState } from "react";
 
 function WelcomeCelebrationInner() {
   const searchParams = useSearchParams();
-  const router = useRouter();
   const [open, setOpen] = useState(false);
+  const celebratedRef = useRef(false);
 
   useEffect(() => {
-    if (searchParams.get("welcome") !== "1") return;
+    if (searchParams.get("welcome") !== "1" || celebratedRef.current) return;
+    celebratedRef.current = true;
 
     setOpen(true);
-    window.history.replaceState(null, "", "/");
 
     confetti({
       particleCount: 100,
@@ -25,17 +25,21 @@ function WelcomeCelebrationInner() {
 
     const timer = setTimeout(() => {
       setOpen(false);
+      window.history.replaceState(null, "", "/");
     }, 3000);
 
     return () => clearTimeout(timer);
-  }, [searchParams, router]);
+  }, [searchParams]);
 
   if (!open) return null;
 
   return (
     <div
       className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 px-4 backdrop-blur-xs"
-      onClick={() => setOpen(false)}
+      onClick={() => {
+        setOpen(false);
+        window.history.replaceState(null, "", "/");
+      }}
     >
       <div
         className="relative z-10 w-full max-w-sm rounded-2xl border-2 border-[#FEBE10] bg-white p-8 text-center shadow-2xl dark:bg-[#001a35]"
