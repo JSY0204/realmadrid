@@ -14,7 +14,7 @@ function WelcomeCelebrationInner() {
     if (searchParams.get("welcome") !== "1") return;
 
     setOpen(true);
-    router.replace("/", { scroll: false });
+    window.history.replaceState(null, "", "/");
 
     confetti({
       particleCount: 100,
