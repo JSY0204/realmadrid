@@ -3,9 +3,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Suspense, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { useAuth } from "@/components/AuthProvider";
-import WelcomeCelebration from "@/components/WelcomeCelebration";
 import { createClient } from "@/lib/supabase/client";
 
 interface SiteHeaderProps {
@@ -67,10 +66,6 @@ export default function SiteHeader({ isAuthenticated }: SiteHeaderProps) {
 
   return (
     <>
-      <Suspense fallback={null}>
-        <WelcomeCelebration />
-      </Suspense>
-
       <header className="border-b border-slate-200 bg-white transition-colors dark:border-[#003b75] dark:bg-[#001a35]">
         <div className="mx-auto flex max-w-7xl flex-col gap-4 px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
           <div className="flex items-center justify-between gap-3">
