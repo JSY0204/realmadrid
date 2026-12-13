@@ -9,14 +9,20 @@ export async function GET(request: Request) {
     const supabase = await createClient();
     const { error } = await supabase.auth.exchangeCodeForSession(code);
     if (!error) {
-      const forwardedHost = request.headers.get("x-forwarded-host");
+      const rawForwardedHost = request.headers.get("x-forwarded-host");
+      const forwardedHost = rawForwardedHost?.split(",")[0]?.trim();
+      const forwardedProto =
+        request.headers.get("x-forwarded-proto")?.split(",")[0]?.trim() ||
+        "https";
       const isLocalEnv = process.env.NODE_ENV === "development";
 
       if (isLocalEnv) {
         return NextResponse.redirect(`${origin}/?welcome=1`);
       }
       if (forwardedHost) {
-        return NextResponse.redirect(`https://${forwardedHost}/?welcome=1`);
+        return NextResponse.redirect(
+          `${forwardedProto}://${forwardedHost}/?welcome=1`
+        );
       }
       return NextResponse.redirect(`${origin}/?welcome=1`);
     }
